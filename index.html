@@ -7,58 +7,80 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #cfd8dc, #eceff1);
+      background: linear-gradient(135deg, #222, #000);
       margin: 0;
       padding: 0;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      overflow: hidden;
     }
 
-    /* --- Tarjeta principal --- */
+    /* Pantalla de bienvenida */
+    .intro {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 10;
+      animation: fadeOut 2s ease forwards;
+      animation-delay: 4s; /* Desaparece después de 4s */
+    }
+    .intro img {
+      width: 120px;
+      margin-bottom: 20px;
+    }
+    .intro h1, .intro h2 {
+      opacity: 0;
+      margin: 10px 0;
+    }
+    .intro h1 {
+      font-size: 32px;
+      animation: fadeIn 1s ease forwards;
+      animation-delay: 0.5s;
+    }
+    .intro h2 {
+      font-size: 20px;
+      animation: fadeIn 1s ease forwards;
+      animation-delay: 2s; /* aparece después */
+    }
+
+    /* Tarjeta principal */
     .card {
       text-align: center;
       width: 95%;
-      max-width: 460px;
+      max-width: 450px;
       padding: 25px;
-      border-radius: 22px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-      background: #fdfdfd;
+      border-radius: 20px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+      background: #f9f9f9;
       opacity: 0;
-      transform: translateY(60px);
+      transform: translateY(50px);
       animation: fadeInUp 1s ease forwards;
+      animation-delay: 4.5s; /* Aparece después de intro */
     }
-
     .logo {
-      height: 95px;
+      height: 90px;
       margin-bottom: 20px;
-      opacity: 0;
-      transform: scale(0.5);
-      animation: popIn 0.9s ease forwards;
-      animation-delay: 0.4s;
     }
-
     h1 {
       font-size: 28px;
       margin: 0;
-      opacity: 0;
-      animation: fadeIn 0.9s ease forwards;
-      animation-delay: 0.7s;
     }
-
     h2 {
       font-size: 18px;
       margin: 8px 0 25px;
       color: #666;
       font-weight: normal;
-      opacity: 0;
-      animation: fadeIn 0.9s ease forwards;
-      animation-delay: 1s;
     }
-
-    /* --- Botones --- */
     .btn {
       display: block;
       text-decoration: none;
@@ -68,43 +90,22 @@
       border-radius: 14px;
       font-size: 18px;
       transition: transform 0.2s, background 0.3s;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.6s ease forwards;
     }
-    .btn:hover { transform: scale(1.06); }
-
-    .whatsapp { background: #25D366; animation-delay: 1.3s; }
-    .phone { background: #007BFF; animation-delay: 1.5s; }
-    .email { background: #FF3B30; animation-delay: 1.7s; }
-    .calendar { background: #8e44ad; animation-delay: 1.9s; }
-    .contacto { background: #333; animation-delay: 2.1s; }
-
-    /* --- Animaciones --- */
-    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeIn { to { opacity: 1; } }
-    @keyframes popIn { to { opacity: 1; transform: scale(1); } }
-
-    /* --- Intro overlay --- */
-    .intro {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: #d32f2f;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      color: white;
-      font-size: 26px;
-      font-weight: bold;
-      animation: fadeOut 1s ease forwards;
-      animation-delay: 2.2s;
-      z-index: 1000;
+    .btn:hover {
+      transform: scale(1.05);
     }
-    .intro img {
-      height: 110px;
-      margin-bottom: 20px;
+    .whatsapp { background: #25D366; }
+    .phone { background: #007BFF; }
+    .email { background: #FF3B30; }
+    .calendar { background: #8e44ad; }
+    .contacto { background: #333; }
+
+    /* Animaciones */
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
     }
     @keyframes fadeOut {
       to { opacity: 0; visibility: hidden; }
@@ -112,13 +113,14 @@
   </style>
 </head>
 <body>
-  <!-- Pantalla de intro con logo -->
+  <!-- Pantalla de bienvenida -->
   <div class="intro">
     <img src="logo_verisure.png" alt="Verisure Logo" />
-    Bienvenido
+    <h1>Bienvenido</h1>
+    <h2>¿Cómo puedo ayudarte hoy?</h2>
   </div>
 
-  <!-- Tarjeta principal -->
+  <!-- Tarjeta de contacto -->
   <div class="card">
     <img src="logo_verisure.png" alt="Verisure Logo" class="logo" />
     <h1>Alan Sánchez</h1>

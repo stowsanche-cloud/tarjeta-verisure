@@ -4,21 +4,71 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alan Sánchez - Verisure</title>
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1a1a1a, #000000);
+      color: white;
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease forwards;
+    }
+    .fade-in-delay-1 { animation-delay: 0.3s; }
+    .fade-in-delay-2 { animation-delay: 0.6s; }
+    .fade-in-delay-3 { animation-delay: 0.9s; }
+    .fade-in-delay-4 { animation-delay: 1.2s; }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
-<body>
-  <div class="card">
-    <img src="logo.png" alt="Verisure Logo" class="logo" />
-    <h1>Alan Sánchez</h1>
-    <p>Ejecutivo Experto - Verisure</p>
+<body class="flex flex-col items-center min-h-screen p-6">
 
-    <div class="buttons">
-      <a href="https://wa.me/56941230549" target="_blank" class="btn whatsapp">💬 WhatsApp</a>
-      <a href="tel:+56941230549" class="btn phone">📞 Llamar</a>
-      <a href="mailto:alan.sfuentes@verisure.cl" class="btn email">✉️ Email</a>
-      <a href="https://calendly.com/alan-sfuentes-verisure" target="_blank" class="btn calendar">📅 Agendar Cita</a>
-      <a href="alan_sanchez_verisure.vcf" download class="btn contact">📇 Guardar Contacto</a>
+  <!-- Logo Verisure -->
+  <img src="logo-verisure.png" alt="Verisure" class="w-28 mb-4 fade-in">
+
+  <!-- Mensaje de bienvenida -->
+  <h1 class="text-2xl font-bold text-red-500 fade-in-delay-1">Hola, soy Alan 👋</h1>
+  <p class="text-gray-300 mb-6 fade-in-delay-1">Tu ejecutivo experto en seguridad Verisure.  
+  Estoy aquí para ayudarte a proteger lo que más importa.</p>
+
+  <!-- Botones de acción -->
+  <div class="flex flex-col gap-3 w-full max-w-sm">
+    <a href="tel:+56941230549" class="fade-in-delay-2 bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl shadow text-center">📞 Llamar ahora</a>
+    <a href="https://wa.me/56941230549" target="_blank" class="fade-in-delay-3 bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl shadow text-center">💬 WhatsApp</a>
+    <a href="mailto:alan.sfuentes@verisure.cl" class="fade-in-delay-4 bg-gray-700 hover:bg-gray-800 text-white py-3 rounded-xl shadow text-center">📧 Enviar correo</a>
+    <a href="https://calendly.com/alan-sfuentes-verisure" target="_blank" class="fade-in-delay-4 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl shadow text-center">📅 Agendar visita</a>
+  </div>
+
+  <!-- Beneficios rápidos -->
+  <div class="grid grid-cols-3 gap-4 mt-10 text-center">
+    <div class="fade-in-delay-2">
+      <span class="text-3xl">🔒</span>
+      <p class="text-sm mt-1">Seguridad 24/7</p>
+    </div>
+    <div class="fade-in-delay-3">
+      <span class="text-3xl">📡</span>
+      <p class="text-sm mt-1">Alarma inteligente</p>
+    </div>
+    <div class="fade-in-delay-4">
+      <span class="text-3xl">⚡</span>
+      <p class="text-sm mt-1">Instalación rápida</p>
     </div>
   </div>
+
+  <!-- Testimonio -->
+  <div class="mt-10 max-w-md text-center fade-in-delay-4">
+    <blockquote class="italic text-gray-300">“Gracias a Alan y Verisure ahora dormimos tranquilos. La instalación fue rápida y clara.”</blockquote>
+    <p class="mt-2 font-semibold text-red-500">– Carolina M., Ñuble</p>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-12 text-xs text-gray-500">
+    © 2025 Verisure Chile – Alan Sánchez, Ejecutivo Experto
+  </footer>
+
 </body>
 </html>

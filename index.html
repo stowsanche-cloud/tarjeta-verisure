@@ -7,7 +7,7 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #2c3e50, #000000); /* Fondo más oscuro */
+      background: linear-gradient(135deg, #cfd8dc, #eceff1);
       margin: 0;
       padding: 0;
       display: flex;
@@ -24,7 +24,7 @@
       max-width: 460px;
       padding: 25px;
       border-radius: 22px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
       background: #fdfdfd;
       opacity: 0;
       transform: translateY(60px);
@@ -80,21 +80,6 @@
     .calendar { background: #8e44ad; animation-delay: 1.9s; }
     .contacto { background: #333; animation-delay: 2.1s; }
 
-    /* --- QR code grande --- */
-    .qr {
-      margin-top: 25px;
-      opacity: 0;
-      transform: scale(0.6);
-      animation: popIn 0.9s ease forwards;
-      animation-delay: 2.4s;
-    }
-    .qr img {
-      width: 180px;
-      height: 180px;
-      border-radius: 14px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-
     /* --- Animaciones --- */
     @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeIn { to { opacity: 1; } }
@@ -105,7 +90,7 @@
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      background: #1a1a1a; /* Más sobrio */
+      background: #d32f2f;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -114,11 +99,11 @@
       font-size: 26px;
       font-weight: bold;
       animation: fadeOut 1s ease forwards;
-      animation-delay: 2.5s;
+      animation-delay: 2.2s;
       z-index: 1000;
     }
     .intro img {
-      width: 120px;
+      height: 110px;
       margin-bottom: 20px;
     }
     @keyframes fadeOut {
@@ -127,10 +112,10 @@
   </style>
 </head>
 <body>
-  <!-- Pantalla de intro -->
+  <!-- Pantalla de intro con logo -->
   <div class="intro">
-    <img src="logo_verisure_blanco.png" alt="Verisure Logo Blanco" />
-    <div>Bienvenido</div>
+    <img src="logo_verisure.png" alt="Verisure Logo" />
+    Bienvenido
   </div>
 
   <!-- Tarjeta principal -->
@@ -144,11 +129,6 @@
     <a href="mailto:alan.sfuentes@verisure.cl" class="btn email">📧 Email</a>
     <a href="https://calendly.com/alan-sfuentes-verisure" target="_blank" class="btn calendar">📅 Agendar Cita</a>
     <a href="alan_sanchez_verisure.vcf" download class="btn contacto">📇 Guardar Contacto</a>
-
-    <!-- QR Code más grande -->
-    <div class="qr">
-      <img src="qr.png" alt="Código QR - Guardar Contacto" />
-    </div>
   </div>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #eceff1, #ffffff);
+      background: linear-gradient(135deg, #2c3e50, #000000); /* Fondo más oscuro */
       margin: 0;
       padding: 0;
       display: flex;
@@ -24,7 +24,7 @@
       max-width: 460px;
       padding: 25px;
       border-radius: 22px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
       background: #fdfdfd;
       opacity: 0;
       transform: translateY(60px);
@@ -105,16 +105,21 @@
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      background: #d32f2f;
+      background: #1a1a1a; /* Más sobrio */
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       color: white;
       font-size: 26px;
       font-weight: bold;
       animation: fadeOut 1s ease forwards;
-      animation-delay: 2s;
+      animation-delay: 2.5s;
       z-index: 1000;
+    }
+    .intro img {
+      width: 120px;
+      margin-bottom: 20px;
     }
     @keyframes fadeOut {
       to { opacity: 0; visibility: hidden; }
@@ -123,7 +128,10 @@
 </head>
 <body>
   <!-- Pantalla de intro -->
-  <div class="intro">Bienvenido 🚀</div>
+  <div class="intro">
+    <img src="logo_verisure_blanco.png" alt="Verisure Logo Blanco" />
+    <div>Bienvenido</div>
+  </div>
 
   <!-- Tarjeta principal -->
   <div class="card">
